@@ -1,0 +1,426 @@
+<!DOCTYPE html>						
+<html lang="id">						
+<head>						
+<meta charset="UTF-8">						
+<meta name="viewport" content="width=device-width, initial-scale=1.0">						
+<title>Dashboard Waktu Lengkap</title>						
+<style>						
+:root {						
+--primary: #4f46e5;						
+--secondary: #10b981; /* Warna hijau untuk masa depan */						
+--bg: #f3f4f6;						
+--card-bg: #ffffff;						
+--text-main: #1f2937;						
+--text-sub: #6b7280;						
+--shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);						
+}						
+						
+* {						
+box-sizing: border-box;						
+margin: 0;						
+padding: 0;						
+font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;						
+}						
+						
+body {						
+background-color: var(--bg);						
+color: var(--text-main);						
+display: flex;						
+justify-content: center;						
+align-items: center;						
+min-height: 100vh;						
+padding: 20px;						
+}						
+						
+.container {						
+width: 100%;						
+max-width: 800px;						
+background: var(--card-bg);						
+border-radius: 20px;						
+box-shadow: var(--shadow);						
+overflow: hidden;						
+padding: 30px;						
+}						
+						
+header {						
+text-align: center;						
+margin-bottom: 30px;						
+}						
+						
+h1 {						
+font-size: 1.8rem;						
+margin-bottom: 10px;						
+color: var(--primary);						
+}						
+						
+p.subtitle {						
+color: var(--text-sub);						
+font-size: 0.9rem;						
+}						
+						
+/* Section Styling */						
+.section-title {						
+font-size: 1.2rem;						
+font-weight: 700;						
+margin: 30px 0 15px 0;						
+color: var(--text-main);						
+border-bottom: 2px solid #e5e7eb;						
+padding-bottom: 5px;						
+display: flex;						
+align-items: center;						
+gap: 10px;						
+}						
+						
+.section-title.future {						
+color: var(--secondary);						
+}						
+						
+/* Input Group */						
+.input-group {						
+display: flex;						
+justify-content: center;						
+margin-bottom: 20px;						
+gap: 10px;						
+flex-wrap: wrap;						
+}						
+						
+input[type="date"] {						
+padding: 12px 20px;						
+border: 2px solid #e5e7eb;						
+border-radius: 10px;						
+font-size: 1rem;						
+outline: none;						
+transition: border-color 0.3s;						
+color: var(--text-main);						
+min-width: 200px;						
+}						
+						
+input[type="date"]:focus {						
+border-color: var(--primary);						
+}						
+						
+button {						
+padding: 12px 24px;						
+background-color: var(--primary);						
+color: white;						
+border: none;						
+border-radius: 10px;						
+font-size: 1rem;						
+cursor: pointer;						
+transition: background 0.3s;						
+}						
+						
+button:hover {						
+background-color: #4338ca;						
+}						
+						
+button.btn-secondary {						
+background-color: var(--secondary);						
+}						
+						
+button.btn-secondary:hover {						
+background-color: #059669;						
+}						
+						
+/* Stats Grid */						
+.stats-grid {						
+display: grid;						
+grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));						
+gap: 15px;						
+margin-bottom: 20px;						
+}						
+						
+.stat-card {						
+background: #f9fafb;						
+padding: 15px;						
+border-radius: 12px;						
+text-align: center;						
+border: 1px solid #e5e7eb;						
+transition: transform 0.2s;						
+}						
+						
+.stat-card:hover {						
+transform: translateY(-3px);						
+border-color: var(--primary);						
+}						
+						
+.stat-card.future-card {						
+border-color: var(--secondary);						
+}						
+						
+.stat-card.future-card:hover {						
+border-color: var(--secondary);						
+}						
+						
+.stat-number {						
+font-size: 2rem;						
+font-weight: 700;						
+color: var(--primary);						
+display: block;						
+margin-bottom: 5px;						
+}						
+						
+.stat-card.future-card .stat-number {						
+color: var(--secondary);						
+}						
+						
+.stat-label {						
+font-size: 0.8rem;						
+color: var(--text-sub);						
+text-transform: uppercase;						
+letter-spacing: 1px;						
+}						
+						
+/* Progress Bar */						
+.progress-section {						
+background: #f9fafb;						
+padding: 20px;						
+border-radius: 15px;						
+margin-top: 10px;						
+}						
+						
+.progress-header {						
+display: flex;						
+justify-content: space-between;						
+margin-bottom: 8px;						
+font-size: 0.9rem;						
+font-weight: 600;						
+}						
+						
+.progress-bar-bg {						
+width: 100%;						
+height: 10px;						
+background-color: #e5e7eb;						
+border-radius: 5px;						
+overflow: hidden;						
+}						
+						
+.progress-bar-fill {						
+height: 100%;						
+background: linear-gradient(90deg, var(--primary), #818cf8);						
+width: 0%;						
+transition: width 1s ease-in-out;						
+border-radius: 5px;						
+}						
+						
+.future-progress-bar-fill {						
+background: linear-gradient(90deg, var(--secondary), #34d399);						
+}						
+						
+.info-text {						
+font-size: 0.85rem;						
+color: var(--text-sub);						
+margin-top: 10px;						
+text-align: center;						
+}						
+						
+.highlight {						
+color: var(--primary);						
+font-weight: bold;						
+}						
+						
+.future-highlight {						
+color: var(--secondary);						
+font-weight: bold;						
+}						
+						
+@media (max-width: 600px) {						
+.input-group {						
+flex-direction: column;						
+}						
+.stats-grid {						
+grid-template-columns: 1fr;						
+}						
+}						
+</style>						
+</head>						
+<body>						
+						
+<div class="container">						
+<header>						
+<h1>Dashboard Waktu</h1>						
+<p class="subtitle">Analisis waktu masa lalu dan masa depan</p>						
+</header>						
+						
+<!-- SECTION 1: MASA LALU (UMUR) -->						
+<div class="section-title">						
+<span>🕰️</span> Masa Lalu (Umur Anda)						
+</div>						
+						
+<div class="input-group">						
+<input type="date" id="birthdate" required>						
+<button onclick="calculateAge()">Hitung Umur</button>						
+</div>						
+						
+<div id="ageResult" style="display: none;">						
+<div class="stats-grid">						
+<div class="stat-card">						
+<span class="stat-number" id="years">0</span>						
+<span class="stat-label">Tahun</span>						
+</div>						
+<div class="stat-card">						
+<span class="stat-number" id="months">0</span>						
+<span class="stat-label">Bulan</span>						
+</div>						
+<div class="stat-card">						
+<span class="stat-number" id="days">0</span>						
+<span class="stat-label">Hari</span>						
+</div>						
+</div>						
+						
+<div class="progress-section">						
+<div class="progress-header">						
+<span>Progress Tahun Ini</span>						
+<span id="yearProgressText">0%</span>						
+</div>						
+<div class="progress-bar-bg">						
+<div class="progress-bar-fill" id="yearProgress"></div>						
+</div>						
+<div class="info-text">						
+Anda telah hidup selama <span class="highlight" id="totalDaysLived">0</span> hari.						
+</div>						
+</div>						
+</div>						
+						
+<!-- SECTION 2: MASA DEPAN (TARGET) -->						
+<div class="section-title future">						
+<span>🚀</span> Masa Depan (Target Tanggal)						
+</div>						
+						
+<div class="input-group">						
+<input type="date" id="targetDate" required>						
+<button class="btn-secondary" onclick="calculateFuture()">Hitung Jeda Waktu</button>						
+</div>						
+						
+<div id="futureResult" style="display: none;">						
+<div class="stats-grid">						
+<div class="stat-card future-card">						
+<span class="stat-number" id="f-years">0</span>						
+<span class="stat-label">Tahun</span>						
+</div>						
+<div class="stat-card future-card">						
+<span class="stat-number" id="f-months">0</span>						
+<span class="stat-label">Bulan</span>						
+</div>						
+<div class="stat-card future-card">						
+<span class="stat-number" id="f-days">0</span>						
+<span class="stat-label">Hari</span>						
+</div>						
+</div>						
+						
+<div class="progress-section">						
+<div class="progress-header">						
+<span>Waktu Tersisa</span>						
+<span id="futureProgressText">0%</span>						
+</div>						
+<div class="progress-bar-bg">						
+<div class="progress-bar-fill future-progress-bar-fill" id="futureProgress"></div>						
+</div>						
+<div class="info-text">						
+Tanggal target: <span class="future-highlight" id="targetDateDisplay">-</span>						
+</div>						
+</div>						
+</div>						
+						
+</div>						
+						
+<script>						
+// --- LOGIKA MASA LALU (UMUR) ---						
+function calculateAge() {						
+const birthInput = document.getElementById('birthdate').value;						
+						
+if (!birthInput) {						
+alert("Silakan pilih tanggal lahir Anda.");						
+return;						
+}						
+						
+const birthDate = new Date(birthInput);						
+const today = new Date();						
+						
+if (birthDate > today) {						
+alert("Tanggal lahir tidak boleh di masa depan!");						
+return;						
+}						
+						
+let years = today.getFullYear() - birthDate.getFullYear();						
+let months = today.getMonth() - birthDate.getMonth();						
+let days = today.getDate() - birthDate.getDate();						
+						
+if (days < 0) {						
+months--;						
+const lastMonth = new Date(today.getFullYear(), today.getMonth(), 0);						
+days += lastMonth.getDate();						
+}						
+						
+if (months < 0) {						
+years--;						
+months += 12;						
+}						
+						
+// Hitung total hari hidup						
+const diffTime = Math.abs(today - birthDate);						
+const totalDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));						
+						
+// Hitung progress tahun ini						
+const startOfYear = new Date(today.getFullYear(), 0, 1);						
+const diffTimeYear = today - startOfYear;						
+const totalDaysInYear = 365;						
+const progress = Math.min(100, Math.round((diffTimeYear / (1000 * 60 * 60 * 24)) / totalDaysInYear * 100));						
+						
+// Update UI						
+document.getElementById('years').innerText = years;						
+document.getElementById('months').innerText = months;						
+document.getElementById('days').innerText = days;						
+						
+document.getElementById('totalDaysLived').innerText = totalDays.toLocaleString('id-ID');						
+						
+document.getElementById('yearProgress').style.width = progress + "%";						
+document.getElementById('yearProgressText').innerText = progress + "%";						
+						
+document.getElementById('ageResult').style.display = 'block';						
+}						
+						
+// --- LOGIKA MASA DEPAN (TARGET) ---						
+function calculateFuture() {						
+const targetInput = document.getElementById('targetDate').value;						
+						
+if (!targetInput) {						
+alert("Silakan pilih tanggal target.");						
+return;						
+}						
+						
+const targetDate = new Date(targetInput);						
+const today = new Date();						
+						
+if (targetDate <= today) {						
+alert("Tanggal target harus di masa depan!");						
+return;						
+}						
+						
+// Hitung selisih						
+let years = targetDate.getFullYear() - today.getFullYear();						
+let months = targetDate.getMonth() - today.getMonth();						
+let days = targetDate.getDate() - today.getDate();						
+						
+// Logika koreksi mundur (mirip umur tapi dibalik)						
+if (days < 0) {						
+months--;						
+const lastMonth = new Date(targetDate.getFullYear(), targetDate.getMonth(), 0);						
+days += lastMonth.getDate();						
+}						
+						
+if (months < 0) {						
+years--;						
+months += 12;						
+}						
+						
+// Hitung total hari sisa						
+const diffTime = targetDate - today;						
+const totalDaysRemaining = Math.ceil(diffTime / (1000 * 60 * 60 * 24));						
+						
+// Update UI						
+document.getElementById('f-years').innerText = years;						
+document.getElementById('f-months').innerText = months;						
+document.getElementById('f-days').innerText = days;						
+						
+document.getElementById('targetDateDisplay').innerText = targetDate.toLocaleDateString('id-ID', { weekday: 'long', year: 'numeric', month: 'long', day: '						
